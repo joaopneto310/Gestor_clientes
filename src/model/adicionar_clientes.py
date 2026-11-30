@@ -40,3 +40,17 @@ class Adcionar_clientes:
         except Exception as e:
             print(f"ERRO: {e}")
             return False
+
+
+    @staticmethod
+    def recuperar(id_cliente: int, nome:str, empresa:str, telefone:str, email: str, data_ultimo_contato: str) -> list:
+        conexao, cursor = Conexao().conectar()
+        try:
+            cursor.execute("""
+                        SELECT id_cliente, nome, empresa, telefone, email, data_ultimo_contato FROM tb_clientes WHERE id_cliente= %s;""",[id_cliente, nome, empresa, telefone, email, data_ultimo_contato])
+            clientes = cursor.fetchall()
+            conexao.close()
+            return clientes
+        except Exception as e:
+            print(f"ERRR AO RECUPERAR: {e}")
+            return None
