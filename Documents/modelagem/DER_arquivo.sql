@@ -1,5 +1,5 @@
 create database if not exists Gerenciamento_despesas;
-use Gerenciamento_despesas
+use Gerenciamento_despesas;
 
 
 CREATE TABLE if not exists Login (
