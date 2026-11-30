@@ -1,13 +1,17 @@
-CREATE TABLE Login (
- Nome CHAR(10) NOT NULL,
+create database if not exists Gerenciamento_despesas;
+use Gerenciamento_despesas
+
+
+CREATE TABLE if not exists Login (
+ Nome CHAR(200) NOT NULL PRIMARY KEY,
  Empresa CHAR(200)
 );
 
 ALTER TABLE Login ADD CONSTRAINT PK_Login PRIMARY KEY (Nome);
 
 
-CREATE TABLE Tb_clientes (
- Id_cliente INT NOT NULL,
+CREATE TABLE  if not exists Tb_clientes (
+ Id_cliente INT NOT NULL PRIMARY KEY  auto_increment,
  Nome CHAR(200) NOT NULL,
  Empresa VARCHAR(200),
  Telefone VARCHAR(10),
