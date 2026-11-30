@@ -14,7 +14,7 @@ CREATE TABLE  if not exists Tb_clientes (
  Id_cliente INT NOT NULL PRIMARY KEY  auto_increment,
  Nome CHAR(200) NOT NULL,
  Empresa VARCHAR(200),
- Telefone VARCHAR(10),
+ Telefone VARCHAR(20),
  Email VARCHAR(500),
  Data_ultimo_contato DATE
 );

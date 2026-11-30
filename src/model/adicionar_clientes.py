@@ -5,16 +5,38 @@ class Adcionar_clientes:
         pass
 
     @staticmethod
-    def adcionar( id_clientes: int, nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
+    def adcionar( id_cliente: int, nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
         conexao, Cursor=Conexao().conectar()
         if not conexao:
             print("Erro ao conectar!")
             return None
 
         try:
-            Cursor.execute(""" INSERT INTO tb_clientes ( id_clientes, nome, empresa, telefone, email, data_ultimo_contato) VALUES(%s, %s, %s, %s, %s, %s) """, [id_clientes, nome, empresa, telefone, email, data_ultimo_contato])
-            id_clientes= Cursor.lastrowid
+            Cursor.execute(""" INSERT INTO tb_clientes (nome, empresa, telefone, email, data_ultimo_contato) VALUES(%s, %s, %s, %s, %s) """, [nome, empresa, telefone, email, data_ultimo_contato])
+            id_cliente= Cursor.lastrowid
             conexao.commit()
             conexao.close()
-            return id_clientes
+            return id_cliente
         except Exception as e:
+            print(f"ERRO: {e}")
+            return None
+
+
+    @staticmethod
+    def excluir(id_cliente:int) -> bool:
+        conexao,cursor = Conexao().conectar()
+
+        if not Conexao:
+            print("Erro ao conectar")
+            return None
+
+        try:
+            cursor.execute("DELETE FROM tb_clientes WHERE id_cliente= %s;", [id_cliente])
+
+            conexao.commit()
+            conexao.close()
+            return True
+
+        except Exception as e:
+            print(f"ERRO: {e}")
+            return False
