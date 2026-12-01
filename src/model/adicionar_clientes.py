@@ -1,11 +1,11 @@
 from src.database.conexao import Conexao
 
-class Adcionar_clientes:
+class Adicionarcliente():
     def __init__(self):
         pass
 
     @staticmethod
-    def adcionar( id_cliente: int, nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
+    def adicionar( id_cliente: int, nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
         conexao, Cursor=Conexao().conectar()
         if not conexao:
             print("Erro ao conectar!")

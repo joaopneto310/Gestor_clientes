@@ -4,7 +4,7 @@ use Gerenciamento_despesas;
 
 CREATE TABLE if not exists Login (
  Nome CHAR(200) NOT NULL PRIMARY KEY,
- Empresa CHAR(200)
+ Senha CHAR(200)
 );
 
 ALTER TABLE Login ADD CONSTRAINT PK_Login PRIMARY KEY (Nome);
