@@ -27,7 +27,7 @@ class Cliente():
             return False
 
     @staticmethod
-    def verificar(Nome: str, Empresa: str)-> dict:
+    def verificar(Nome: str, Senha: str)-> dict:
         conexao, cursor = Conexao().conectar()
         if conexao == None:
             print("Erro ao tentar conectar!")
@@ -38,8 +38,8 @@ class Cliente():
         cursor.execute("""
         SELECT * FROM b_clientes
         WHERE Nome = %s
-        AND Empresa = %s;""",
-        [Nome, Empresa])
+        AND Senha = %s;""",
+        [Nome, Senha])
 
         resultado= cursor.fetchone()
 
