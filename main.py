@@ -4,6 +4,7 @@ from src.view.adicionar_login import CadastroCliente
 from src.view.login import LoginClientes
 from src.view.mostrar_clientes import MostrarClientes
 from src.view.tela_principal import TelaPrincipal
+from src.view.adicionar_empresa import AdicionarEmpresa
 
 
 
@@ -15,7 +16,7 @@ def main(pagina:ft.Page):
             pagina.navigate("/login")
 
         elif item_clicado == 1:
-            pagina.navigate("/adicionar")
+            pagina.navigate("/adicionar_empresa")
 
         elif item_clicado == 2:
             pagina.navigate("/mostrar")
@@ -24,10 +25,11 @@ def main(pagina:ft.Page):
             pagina.navigate("/tela_principal")
 
     barra_navegacao = ft.NavigationBar(destinations=[
-        ft.NavigationBarDestination(icon=ft.Icons.ADD_CARD_OUTLINED,label="Categoria"),
-        ft.NavigationBarDestination(icon=ft.Icons.ADD_CARD_OUTLINED,label="Categoria"),
-        ft.NavigationBarDestination(icon=ft.Icons.ADD_CARD_OUTLINED,label="Categoria"),
-        ft.NavigationBarDestination(icon=ft.Icons.ADD_CARD_OUTLINED,label="Categoria")
+        ft.NavigationBarDestination(icon=ft.Icons.CO_PRESENT_ROUNDED,label="Voltar"),
+        ft.NavigationBarDestination(icon=ft.Icons.BUSINESS_SHARP,label="Cadastre sua empresa"),
+        ft.NavigationBarDestination(icon= ft.Icons.BOY_OUTLINED,label="Clientes"),
+    
+       
     ], on_change=navegacao
     )
 
@@ -47,11 +49,19 @@ def main(pagina:ft.Page):
 
         elif pagina.route =="/mostrar":
             tela_mostrar_clientes = MostrarClientes(pagina)
+            tela_mostrar_clientes.navigation_bar = barra_navegacao
             pagina.views.append(tela_mostrar_clientes)
 
         elif pagina.route =="/tela_principal":
             tela_principal = TelaPrincipal(pagina)
+            tela_principal.navigation_bar = barra_navegacao
             pagina.views.append(tela_principal)
+
+
+        elif pagina.route =="/adicionar_empresa":
+            tela_adicionar_empresa = AdicionarEmpresa(pagina)
+            tela_adicionar_empresa.navigation_bar = barra_navegacao
+            pagina.views.append(tela_adicionar_empresa)
 
 
         

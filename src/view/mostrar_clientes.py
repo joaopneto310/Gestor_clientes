@@ -7,15 +7,12 @@ class MostrarClientes(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route="/mostrar"
-        self.bgcolor="#E1DDD4"
-        titulo = ft.Text(value="Gerenciamento de Clientes 📊", size=18, color="#849FC5")
+        self.bgcolor="#DBDAD8"
+        titulo = ft.Text(value="Clientes", size=18, color="#354C6B")
 
 
         self.vertical_alignment="CENTER"
         self.horizontal_alignment="CENTER"
 
-        self.campo_nome=ft.TextField(label="Nome")
 
-        self.campo_empresa=ft.TextField(label="Empresa")
-
-        self.controls=[titulo, self.campo_nome, self.campo_empresa]
+        self.controls=[titulo]

@@ -5,7 +5,7 @@ class Adicionarcliente():
         pass
 
     @staticmethod
-    def adicionar( id_cliente: int, nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
+    def adicionar( nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
         conexao, Cursor=Conexao().conectar()
         if not conexao:
             print("Erro ao conectar!")

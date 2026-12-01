@@ -36,7 +36,7 @@ class Cliente():
 
 
         cursor.execute("""
-        SELECT * FROM b_clientes
+        SELECT * FROM Login
         WHERE Nome = %s
         AND Senha = %s;""",
         [Nome, Senha])

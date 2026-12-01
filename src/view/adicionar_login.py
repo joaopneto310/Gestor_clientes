@@ -6,8 +6,8 @@ class CadastroCliente(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route="/adicionar"
-        self.bgcolor="#E1DDD4"
-        titulo = ft.Text(value="Cadastre seu Login", size=18, color="#849FC5")
+        self.bgcolor="#DBDAD8"
+        titulo = ft.Text(value="Cadastre seu Login", size=25, color="#354C6B")
 
 
         self.vertical_alignment="CENTER"
@@ -18,7 +18,7 @@ class CadastroCliente(ft.View):
         self.campo_senha=ft.TextField(label="senha")
 
        
-        botao_cadastrar= ft.FloatingActionButton(content="CADASTRAR",width=250, on_click=self.cadastrar)
+        botao_cadastrar= ft.FloatingActionButton(content="CADASTRAR",width=250, on_click=self.cadastrar,)
         
         botao_voltar= ft.Button(content="Volte para o login",
                                 width=250, on_click=self.ir_para_login)
@@ -35,6 +35,9 @@ class CadastroCliente(ft.View):
         if resultado == True:
             self.pagina.show_dialog(ft.SnackBar(content=" Sucesso ao realizar o login",bgcolor="#1DA367"))
 
+
+    async def ir_para_tela_principla(self):
+            await self.pagina.push_route("/tela_principal")
 
 
     async def ir_para_login(self):
