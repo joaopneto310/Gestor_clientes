@@ -1,5 +1,6 @@
 import flet as ft
 from src.model.adicionar_clientes import Adicionarcliente
+from datetime import datetime
 
 
 
@@ -12,20 +13,35 @@ class AdicionarEmpresa(ft.View):
         self.bgcolor="#DBDAD8"
         titulo = ft.Text(value="Adicione sua empresa", size=30, color="#354C6B")
 
-        self.campo_nome = ft.TextField(label="Nome")
-        self.campo_empresa = ft.TextField(label="Empresa")
-        self.campo_telefone = ft.TextField(label="Telefone")
-        self.campo_email = ft.TextField(label="Email")
-        self.campo_data = ft.TextField(label="Data do ultimo contato")
+        self.campo_nome = ft.TextField(label="Nome",border_color="#242323")
+        self.campo_empresa = ft.TextField(label="Empresa",border_color="#242323")
+        self.campo_telefone = ft.TextField(label="Telefone",border_color="#242323")
+        self.campo_email = ft.TextField(label="Email",border_color="#242323")
+        self.campo_data = ft.TextField(label="Data do ultimo contato",border_color="#242323")
                 
         
-                
+        coluna_campos = ft.Column(
+            spacing=15,
+            controls=[self.campo_nome,
+                      self.campo_empresa,
+                      self.campo_telefone,
+                      self.campo_email,
+                      self.campo_data]
+        )   
+
+        container_campos = ft.Container(
+            content=coluna_campos,
+            bgcolor="#59769C",
+            padding=25,
+            border_radius=15,
+            width=360
+        )    
         botao_cadastrar = ft.Button(content="Criar",width=250, on_click=self.cadastrar)
 
         self.horizontal_alignment="center"
         self.vertical_alignment="center"
 
-        self.controls=[titulo, self.campo_nome, self.campo_empresa, self.campo_telefone, self.campo_email, self.campo_data, botao_cadastrar]
+        self.controls=[titulo,container_campos,botao_cadastrar]
 
     def cadastrar(self):
         nome= self.campo_nome.value
@@ -33,6 +49,10 @@ class AdicionarEmpresa(ft.View):
         telefone= self.campo_telefone.value
         email = self.campo_email.value
         data = self.campo_data.value
-        resultado = Adicionarcliente().adicionar(nome, empresa, telefone, email, data)
+        data_convertida= datetime.strptime( data, "%d/%m/%Y").date()
+        resultado = Adicionarcliente().adicionar(nome, empresa, telefone, email, data_convertida)
         if resultado:
-            self.pagina.show_dialog(ft.SnackBar(content=" Sucesso ao realizar o cadastro",bgcolor="#1DA367"))
+            self.pagina.show_dialog(ft.SnackBar(content=" Sucesso ao cadastrar",bgcolor="#1DA367"))
+
+        else:
+            self.pagina.show_dialog(ft.SnackBar(content=" Erro ao tentar cadastrar",bgcolor="#E43948"))

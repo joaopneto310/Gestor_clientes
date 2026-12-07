@@ -13,16 +13,39 @@ class LoginClientes(ft.View):
         self.vertical_alignment="CENTER"
         self.horizontal_alignment="CENTER"
 
-        self.campo_nome=ft.TextField(label="Nome"
+        self.campo_nome=ft.TextField(label="Nome",border_color="#242323"
                                     )
 
         self.campo_senha=ft.TextField(label="Senha",
                                         password=True,
-                                        can_reveal_password=True)
+                                        can_reveal_password=True,border_color="#242323")
+        
 
-        botao_entrar= ft.FloatingActionButton(content="ENTRAR",width=190,height=50,on_click=self.logar,bgcolor="#354C6B")
+        botao_entrar= ft.FloatingActionButton(content="ENTRAR",width=190,height=50,on_click=self.logar,bgcolor="#59769C")
         botao_para_cadastrar= ft.FloatingActionButton(content="CADASTRE-SE",width=190,height=35,bgcolor="#ffffff",on_click=self.ir_para_cadastro)
-        self.controls=[titulo, self.campo_nome, self.campo_senha, botao_entrar,botao_para_cadastrar]
+        
+        coluna_formulario = ft.Column(
+        horizontal_alignment="CENTER", # Centraliza os botões em relação aos campos
+        spacing=15,                    # Dá um respiro de 15 pixels entre cada item
+        controls=[
+            self.campo_nome,
+            self.campo_senha,
+            botao_entrar,
+            botao_para_cadastrar
+        ]
+        )
+
+        container_login = ft.Container(
+        content=coluna_formulario, 
+        bgcolor="#6B7F99",         
+        padding=30,                
+        border_radius=15,          
+        width=360                  
+            )
+
+
+       
+        self.controls=[titulo, container_login]
 
 
 

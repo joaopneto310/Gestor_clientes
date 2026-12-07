@@ -18,7 +18,7 @@ class CadastroCliente(ft.View):
         self.campo_senha=ft.TextField(label="senha")
 
        
-        botao_cadastrar= ft.FloatingActionButton(content="CADASTRAR",width=250, on_click=self.cadastrar,)
+        botao_cadastrar= ft.FloatingActionButton(content="CADASTRAR",width=250, on_click=self.cadastrar,bgcolor="#59769C")
         
         botao_voltar= ft.Button(content="Volte para o login",
                                 width=250, on_click=self.ir_para_login)
@@ -34,6 +34,9 @@ class CadastroCliente(ft.View):
 
         if resultado == True:
             self.pagina.show_dialog(ft.SnackBar(content=" Sucesso ao realizar o login",bgcolor="#1DA367"))
+
+        else:
+            self.pagina.show_dialog(ft.SnackBar(content=" Erro ao tentar realizar o login",bgcolor="#E43948"))
 
 
     async def ir_para_tela_principla(self):
