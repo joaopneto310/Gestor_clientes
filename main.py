@@ -5,6 +5,7 @@ from src.view.login import LoginClientes
 from src.view.mostrar_clientes import MostrarClientes
 from src.view.tela_principal import TelaPrincipal
 from src.view.adicionar_empresa import AdicionarEmpresa
+from src.view.mostrar_por_clientes import Mostraralguns
 
 
 
@@ -24,10 +25,14 @@ def main(pagina:ft.Page):
         elif item_clicado == 3:
             pagina.navigate("/tela_principal")
 
+        elif item_clicado == 4:
+            pagina.navigate("/mostrar_alguns")
+
     barra_navegacao = ft.NavigationBar(destinations=[
         ft.NavigationBarDestination(icon=ft.Icons.CO_PRESENT_ROUNDED,label="Voltar"),
         ft.NavigationBarDestination(icon=ft.Icons.BUSINESS_SHARP,label="Cadastre sua empresa"),
         ft.NavigationBarDestination(icon= ft.Icons.BOY_OUTLINED,label="Clientes"),
+        ft.NavigationBarDestination(icon=ft.Icons.AUTO_AWESOME_MOTION_SHARP,label="Mostrar dados do Usuário")
     
        
     ], on_change=navegacao
@@ -62,6 +67,12 @@ def main(pagina:ft.Page):
             tela_adicionar_empresa = AdicionarEmpresa(pagina)
             tela_adicionar_empresa.navigation_bar = barra_navegacao
             pagina.views.append(tela_adicionar_empresa)
+
+
+        elif pagina.route == "/mostrar_alguns":
+            tela_mostrar_alguns= Mostraralguns(pagina)
+            tela_mostrar_alguns.navigation_bar = barra_navegacao
+            pagina.views.append(tela_mostrar_alguns)
 
 
         
