@@ -1,13 +1,12 @@
-create database if not exists Gerenciamento_despesas;
-use Gerenciamento_despesas;
+create database if not exists Gerenciamento_clientes;
+use Gerenciamento_clientes;
 
 
 CREATE TABLE if not exists Login (
  Nome CHAR(200) NOT NULL PRIMARY KEY,
- Empresa CHAR(200)
+ Senha CHAR(200)
 );
 
-ALTER TABLE Login ADD CONSTRAINT PK_Login PRIMARY KEY (Nome);
 
 
 CREATE TABLE  if not exists Tb_clientes (
@@ -19,7 +18,6 @@ CREATE TABLE  if not exists Tb_clientes (
  Data_ultimo_contato DATE
 );
 
-ALTER TABLE Tb_clientes ADD CONSTRAINT PK_Tb_clientes PRIMARY KEY (Id_cliente,Nome);
 
 
 ALTER TABLE Tb_clientes ADD CONSTRAINT FK_Tb_clientes_0 FOREIGN KEY (Nome) REFERENCES Login (Nome);

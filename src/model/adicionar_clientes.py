@@ -1,11 +1,11 @@
 from src.database.conexao import Conexao
 
-class Adcionar_clientes:
+class Adicionarcliente():
     def __init__(self):
         pass
 
     @staticmethod
-    def adcionar( id_cliente: int, nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
+    def adicionar( nome: str, empresa: str, telefone: str ,email: str , data_ultimo_contato: str) -> int:
         conexao, Cursor=Conexao().conectar()
         if not conexao:
             print("Erro ao conectar!")
@@ -42,15 +42,18 @@ class Adcionar_clientes:
             return False
 
 
+  
     @staticmethod
-    def recuperar(id_cliente: int, nome:str, empresa:str, telefone:str, email: str, data_ultimo_contato: str) -> list:
+    def recuperar(nome: str) -> list:  # <--- 1. COLOQUE nome: str DENTRO DOS PARÊNTESES
         conexao, cursor = Conexao().conectar()
         try:
             cursor.execute("""
-                        SELECT id_cliente, nome, empresa, telefone, email, data_ultimo_contato FROM tb_clientes WHERE id_cliente= %s;""",[id_cliente, nome, empresa, telefone, email, data_ultimo_contato])
+                        SELECT id_cliente, nome, empresa, telefone, email, data_ultimo_contato FROM tb_clientes WHERE nome= %s;""", [nome])  # <--- 2. COLOQUE , [nome] AQUI NO FINAL
             clientes = cursor.fetchall()
             conexao.close()
             return clientes
         except Exception as e:
             print(f"ERRR AO RECUPERAR: {e}")
             return None
+
+
