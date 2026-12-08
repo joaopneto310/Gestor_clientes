@@ -13,7 +13,7 @@ class AdicionarEmpresa(ft.View):
         self.bgcolor="#DBDAD8"
         titulo = ft.Text(value="Adicione sua empresa", size=30, color="#354C6B")
 
-        self.campo_nome = ft.TextField(label="Nome",border_color="#242323")
+        self.campo_nome = ft.TextField(label="Nome Usuário",border_color="#242323")
         self.campo_empresa = ft.TextField(label="Empresa",border_color="#242323")
         self.campo_telefone = ft.TextField(label="Telefone",border_color="#242323")
         self.campo_email = ft.TextField(label="Email",border_color="#242323")

@@ -9,6 +9,7 @@ class TelaPrincipal(ft.View):
         self.route="/tela_principal"
         self.bgcolor="#DBDAD8"
         titulo = ft.Text(value="Seja bem vindo", size=30, color="#354C6B")
+    
         
 
         self.horizontal_alignment="center"

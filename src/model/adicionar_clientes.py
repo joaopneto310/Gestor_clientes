@@ -42,12 +42,13 @@ class Adicionarcliente():
             return False
 
 
+  
     @staticmethod
-    def recuperar() -> list:
+    def recuperar(nome: str) -> list:  # <--- 1. COLOQUE nome: str DENTRO DOS PARÊNTESES
         conexao, cursor = Conexao().conectar()
         try:
             cursor.execute("""
-                        SELECT id_cliente, nome, empresa, telefone, email, data_ultimo_contato FROM tb_clientes;""")
+                        SELECT id_cliente, nome, empresa, telefone, email, data_ultimo_contato FROM tb_clientes WHERE nome= %s;""", [nome])  # <--- 2. COLOQUE , [nome] AQUI NO FINAL
             clientes = cursor.fetchall()
             conexao.close()
             return clientes
@@ -56,6 +57,3 @@ class Adicionarcliente():
             return None
 
 
-
-    @staticmethod
-    def recuperar_por_cliente (nome: str,)

@@ -56,13 +56,11 @@ class LoginClientes(ft.View):
         nome = self.campo_nome.value
         senha = self.campo_senha.value
         resultado = Cliente().verificar(nome,senha)
-
         if resultado:
+            self.pagina.session.store.set("nome_usuario", nome)  
             self.pagina.navigate("/tela_principal")
             self.pagina.show_dialog(ft.SnackBar(content="Sucesso ao realziar login",bgcolor="#1DA367"))
 
-        else:
-            self.pagina.show_dialog(ft.SnackBar(content=" Erro ao tentar efetuar o login",bgcolor="#E43948"))
             
 
 

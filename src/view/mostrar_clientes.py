@@ -20,7 +20,7 @@ class MostrarClientes(ft.View):
         tabela_clientes = ft.DataTable(
             columns=[
                 ft.DataColumn(label=ft.Text("ID")),
-                ft.DataColumn(label=ft.Text("Nome")),
+                ft.DataColumn(label=ft.Text("Nome Usuário")),
                 ft.DataColumn(label=ft.Text("Empresa")),
                 ft.DataColumn(label=ft.Text("Telefone")),
                 ft.DataColumn(label=ft.Text("Email")),
@@ -35,7 +35,11 @@ class MostrarClientes(ft.View):
 
     def atualizar_lista_clientes(self):
         self.lista_clientes.clear()
-        clientes = Adicionarcliente().recuperar()
+        nome_usuario = self.pagina.session.store.get("nome_usuario")  # <--- ADICIONE O .store
+        clientes = Adicionarcliente().recuperar(nome_usuario)
+        
+        #Pega a data exata de hoje
+        hoje = date.today()
         
         #Pega a data exata de hoje
         hoje = date.today()
