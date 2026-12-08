@@ -54,3 +54,8 @@ class Adicionarcliente():
         except Exception as e:
             print(f"ERRR AO RECUPERAR: {e}")
             return None
+
+
+
+    @staticmethod
+    def recuperar_por_cliente (nome: str,)
